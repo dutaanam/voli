@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MPI PJOK Kelas X - Permainan Bola Voli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --brand:#17b9ff; --brand2:#7c3aed; }
+    body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; }
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); }
+    .card { background: #0b1220; border: 1px solid rgba(255,255,255,0.08); }
+    .btn { transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:active { transform: translateY(1px); }
+    .shine { position: relative; overflow: hidden; }
+    .shine::after { content: ""; position: absolute; top: -100%; left: -100%; width: 200%; height: 200%;
+      background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%); transform: rotate(10deg); animation: shine 6s infinite; }
+    @keyframes shine { 0% { transform: translate(-100%, -100%) rotate(10deg);} 50% { transform: translate(0%,0%) rotate(10deg);} 100% { transform: translate(120%,120%) rotate(10deg);} }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-6px);} }
+    .tab-active { background: linear-gradient(135deg, rgba(23,185,255,.18), rgba(124,58,237,.18)); border-color: rgba(255,255,255,.28); }
+    .droppable { min-height: 56px; }
+    .dragging { opacity: .7; transform: scale(.98); }
+    .flipped .front { transform: rotateY(180deg); }
+    .flipped .back { transform: rotateY(0deg); }
+    .flip-card { perspective: 1000px; }
+    .flip-card .inner { transition: transform 0.5s; transform-style: preserve-3d; }
+    .flip-card .front, .flip-card .back { backface-visibility: hidden; }
+    .flip-card .back { transform: rotateY(180deg); }
+    .badge { background: linear-gradient(135deg, rgba(23,185,255,.18), rgba(124,58,237,.18)); border: 1px solid rgba(255,255,255,0.22); }
+    .section-hidden { display:none; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0a0f1d] via-[#0a1328] to-[#151232] text-white">
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30 pointer-events-none">
+      <div class="w-[1200px] h-[1200px] rounded-full blur-3xl bg-gradient-to-tr from-sky-500/30 via-indigo-500/20 to-fuchsia-500/20 absolute -top-80 -left-80"></div>
+      <div class="w-[900px] h-[900px] rounded-full blur-3xl bg-gradient-to-tr from-fuchsia-500/20 via-purple-500/20 to-sky-500/20 absolute -bottom-80 -right-60"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 pt-10">
+      <div class="glass rounded-2xl p-6 md:p-10 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 opacity-40 floaty">
+          <!-- Decorative Volleyball -->
+          <svg width="200" height="200" viewBox="0 0 200 200" class="">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#17b9ff"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="86" fill="url(#g1)"/>
+            <g fill="none" stroke="white" stroke-opacity="0.85" stroke-width="6">
+              <path d="M20 110c20-25 60-45 120-40"/>
+              <path d="M40 155c30-10 65-30 95-70"/>
+              <path d="M95 20c-5 45 5 90 65 140"/>
+              <path d="M25 70c35 10 85 10 150 30"/>
+            </g>
+          </svg>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-8 items-center">
+          <div class="flex-1">
+            <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1 text-sm text-white/90">
+              <span>MPI PJOK Kelas X</span>
+              <span class="text-white/60">•</span>
+              <span>Bola Voli</span>
+            </div>
+            <h1 class="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
+              Permainan Bola Voli
+            </h1>
+            <p class="mt-4 text-white/80 max-w-2xl">
+              Bola voli meningkatkan kebugaran, kerja sama tim, sportivitas, dan kesehatan siswa. Melalui latihan teknik dan strategi, siswa belajar bergerak aktif, berkomunikasi efektif, saling mendukung, dan bertanggung jawab di lapangan serta dalam kehidupan sehari-hari.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#materi" class="btn px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold shadow-sky-500/25 shadow-lg">Mulai Belajar</a>
+              <a href="#quiz" class="btn px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold">Kerjakan Quiz</a>
+            </div>
+          </div>
+          <div class="flex-1 grid grid-cols-2 gap-4 w-full">
+            <div class="card rounded-2xl p-5 shine">
+              <h3 class="font-semibold">Profil Pelajar Pancasila</h3>
+              <ul class="mt-3 space-y-1 text-white/80 text-sm">
+                <li>• Gotong royong</li>
+                <li>• Mandiri</li>
+                <li>• Bernalar kritis</li>
+                <li>• Kreatif</li>
+              </ul>
+            </div>
+            <div class="card rounded-2xl p-5">
+              <h3 class="font-semibold">Teknik Dasar</h3>
+              <p class="text-white/80 text-sm mt-2">Servis • Passing • Smash • Block</p>
+              <div class="mt-3 flex gap-2">
+                <span class="px-3 py-1 rounded-full text-xs badge">Peraturan</span>
+                <span class="px-3 py-1 rounded-full text-xs badge">Strategi</span>
+                <span class="px-3 py-1 rounded-full text-xs badge">Sportivitas</span>
+              </div>
+            </div>
+            <div class="col-span-2 card rounded-2xl p-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500/40 to-purple-600/40 flex items-center justify-center">
+                  <span class="text-2xl">🏐</span>
+                </div>
+                <p class="text-white/80">Belajar interaktif: materi, video, quiz, dan permainan edukatif.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="mt-8 flex flex-wrap gap-2" id="tabs">
+        <button data-target="pendahuluan" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10 tab-active">Pendahuluan</button>
+        <button data-target="sasaran" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10">Sasaran</button>
+        <button data-target="materi" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10">Materi</button>
+        <button data-target="video" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10">Video</button>
+        <button data-target="quiz" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10">Quiz Interaktif</button>
+        <button data-target="permainan" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10">Permainan</button>
+        <button data-target="refleksi" class="tab btn px-4 py-2 rounded-xl border border-white/15 hover:bg-white/10">Refleksi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+    <!-- Section: Pendahuluan -->
+    <section id="pendahuluan" class="section card rounded-2xl p-6 md:p-8">
+      <h2 class="text-2xl font-bold">Pendahuluan</h2>
+      <p class="mt-3 text-white/80">
+        Permainan bola voli adalah olahraga tim yang menuntut koordinasi, kekuatan, kelincahan, dan komunikasi yang baik. Melalui latihan rutin, siswa dapat meningkatkan kebugaran kardiovaskular, kekuatan otot, dan kelenturan. Di sisi lain, kerja sama tim, sportivitas, percaya diri, dan tanggung jawab juga berkembang seiring dengan pengalaman bermain dan latihan yang bermakna.
+      </p>
+    </section>
+
+    <!-- Section: Sasaran -->
+    <section id="sasaran" class="section card rounded-2xl p-6 md:p-8 section-hidden">
+      <h2 class="text-2xl font-bold">Sasaran Pembelajaran</h2>
+      <ul class="mt-4 grid md:grid-cols-2 gap-4">
+        <li class="badge rounded-xl p-4">Siswa mampu memahami sejarah singkat permainan bola voli.</li>
+        <li class="badge rounded-xl p-4">Siswa mampu menjelaskan peraturan dasar bola voli.</li>
+        <li class="badge rounded-xl p-4">Siswa mampu mempraktikkan teknik dasar (servis, passing, smash, block).</li>
+        <li class="badge rounded-xl p-4">Siswa mampu bekerja sama dalam tim dengan sportivitas tinggi.</li>
+        <li class="badge rounded-xl p-4">Siswa mampu menunjukkan sikap percaya diri dan tanggung jawab dalam permainan.</li>
+        <li class="badge rounded-xl p-4">Kaitan Profil Pelajar Pancasila: gotong royong, mandiri, bernalar kritis, dan kreatif.</li>
+      </ul>
+    </section>
+
+    <!-- Section: Materi -->
+    <section id="materi" class="section card rounded-2xl p-6 md:p-8 section-hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold">Materi Pembelajaran</h2>
+        <div class="text-sm text-white/60">Klik tiap kartu untuk melihat detail</div>
+      </div>
+      <div class="mt-6 grid lg:grid-cols-2 gap-6">
+        <!-- Sejarah -->
+        <article class="rounded-2xl border border-white/10 p-5 hover:bg-white/5 cursor-pointer" data-toggle>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/30 to-purple-600/30 flex items-center justify-center">📜</div>
+            <div>
+              <h3 class="font-semibold">Sejarah Singkat Bola Voli</h3>
+              <div class="text-white/80 mt-2">
+                <p class="summary">Diperkenalkan oleh William G. Morgan (1895, AS) sebagai “Mintonette”, berkembang menjadi olahraga populer dunia termasuk Indonesia.</p>
+                <div class="details hidden mt-3 text-white/70 text-sm leading-relaxed">
+                  <ul class="list-disc ml-5 space-y-1">
+                    <li>Awalnya dirancang sebagai olahraga dalam ruangan, kontak fisik minimal.</li>
+                    <li>Nama “volleyball” resmi digunakan setelah demonstrasi publik.</li>
+                    <li>Di Indonesia berkembang pesat di sekolah dan klub daerah.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Peraturan Dasar -->
+        <article class="rounded-2xl border border-white/10 p-5 hover:bg-white/5 cursor-pointer" data-toggle>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/30 to-purple-600/30 flex items-center justify-center">📏</div>
+            <div>
+              <h3 class="font-semibold">Peraturan Dasar</h3>
+              <div class="text-white/80 mt-2">
+                <p class="summary">Permainan 6 vs 6, maksimal 3 kali sentuhan sebelum bola dikembalikan, bola yang menyentuh garis dianggap masuk.</p>
+                <div class="details hidden mt-3 text-white/70 text-sm leading-relaxed">
+                  <ul class="list-disc ml-5 space-y-1">
+                    <li>Rally point hingga 25 poin (selisih minimal 2) per set.</li>
+                    <li>Rotasi searah jarum jam saat mendapatkan servis dari lawan.</li>
+                    <li>Net touch dan double hit adalah pelanggaran.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Teknik Dasar -->
+        <article class="rounded-2xl border border-white/10 p-5 hover:bg-white/5 cursor-pointer" data-toggle>
+          <div class="flex items-start gap-4">
+            <!-- SVG teknik grid -->
+            <div class="w-20">
+              <div class="grid grid-cols-2 gap-2">
+                <!-- Servis -->
+                <div class="bg-white/5 rounded-md p-2">
+                  <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="48" cy="10" r="6" fill="#17b9ff"/>
+                    <rect x="20" y="24" width="8" height="24" rx="4" fill="#9ca3af"/>
+                    <rect x="28" y="24" width="8" height="8" rx="3" fill="#7c3aed"/>
+                    <rect x="12" y="40" width="24" height="6" rx="3" fill="#22d3ee"/>
+                  </svg>
+                </div>
+                <!-- Passing bawah -->
+                <div class="bg-white/5 rounded-md p-2">
+                  <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="20" cy="10" r="6" fill="#17b9ff"/>
+                    <rect x="14" y="24" width="12" height="8" rx="3" fill="#7c3aed"/>
+                    <rect x="10" y="32" width="28" height="6" rx="3" fill="#22d3ee"/>
+                    <rect x="8" y="38" width="32" height="6" rx="3" fill="#22d3ee"/>
+                  </svg>
+                </div>
+                <!-- Passing atas -->
+                <div class="bg-white/5 rounded-md p-2">
+                  <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="10" r="6" fill="#17b9ff"/>
+                    <rect x="24" y="20" width="16" height="8" rx="3" fill="#7c3aed"/>
+                    <rect x="18" y="28" width="28" height="6" rx="3" fill="#22d3ee"/>
+                  </svg>
+                </div>
+                <!-- Smash / Block siluet -->
+                <div class="bg-white/5 rounded-md p-2">
+                  <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="48" cy="12" r="6" fill="#17b9ff"/>
+                    <rect x="30" y="22" width="8" height="20" rx="4" fill="#9ca3af"/>
+                    <rect x="40" y="18" width="6" height="18" rx="3" fill="#7c3aed"/>
+                    <rect x="6" y="38" width="52" height="4" rx="2" fill="#22d3ee"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-semibold">Teknik Dasar</h3>
+              <div class="text-white/80 mt-2">
+                <p class="summary">Servis • Passing bawah • Passing atas • Smash • Block</p>
+                <div class="details hidden mt-3 text-white/70 text-sm leading-relaxed">
+                  <ul class="list-disc ml-5 space-y-1">
+                    <li>Servis: awalan stabil, toss terukur, kontak bola tepat, follow through.</li>
+                    <li>Passing bawah: kedua lengan rapat, lutut menekuk, arahkan platform.</li>
+                    <li>Passing atas (set): jari-jari membentuk mangkuk, dorong bola dengan pergelangan.</li>
+                    <li>Smash: langkah awalan, lompat, ayunan lengan, pukul puncak lompatan.</li>
+                    <li>Block: lompat dekat net, tangan menghadap ke bawah, baca arah serangan.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Strategi & Sportivitas -->
+        <article class="rounded-2xl border border-white/10 p-5 hover:bg-white/5 cursor-pointer" data-toggle>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/30 to-purple-600/30 flex items-center justify-center">🧭</div>
+            <div>
+              <h3 class="font-semibold">Strategi & Sportivitas</h3>
+              <div class="text-white/80 mt-2">
+                <p class="summary">Penempatan posisi, komunikasi, rotasi, dan menjunjung tinggi nilai sportivitas.</p>
+                <div class="details hidden mt-3 text-white/70 text-sm leading-relaxed">
+                  <ul class="list-disc ml-5 space-y-1">
+                    <li>Posisi dasar: setter, spiker, libero, middle blocker.</li>
+                    <li>Strategi sederhana: 3 sentuhan ideal (receive–set–attack).</li>
+                    <li>Sportivitas: jujur mengakui kesalahan, menghargai lawan/wasit, mendukung rekan.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section: Video -->
+    <section id="video" class="section card rounded-2xl p-6 md:p-8 section-hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold">Video Pembelajaran</h2>
+        <span class="text-sm text-white/60">Maks. 5 menit per video</span>
+      </div>
+      <p class="text-amber-300/90 mt-2 text-sm">Catatan: Embed langsung tidak didukung di lingkungan ini, jadi tautan video akan dibuka di tab baru.</p>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <!-- Video 1 -->
+        <div class="rounded-2xl border border-white/10 overflow-hidden">
+          <div class="relative h-48 bg-gradient-to-br from-sky-600/30 to-purple-700/30 flex items-center justify-center">
+            <!-- Play mock -->
+            <button onclick="openExternal('https://www.youtube.com/watch?v=Z_-3iS9ZqYw')" class="btn w-16 h-16 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold">Demonstrasi Teknik Dasar</h3>
+            <p class="text-white/70 text-sm mt-1">Servis, passing, smash, dan block.</p>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Z_-3iS9ZqYw" class="inline-block mt-3 px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-sm font-semibold">Tonton di YouTube</a>
+          </div>
+        </div>
+        <!-- Video 2 -->
+        <div class="rounded-2xl border border-white/10 overflow-hidden">
+          <div class="relative h-48 bg-gradient-to-br from-sky-600/30 to-purple-700/30 flex items-center justify-center">
+            <button onclick="openExternal('https://www.youtube.com/watch?v=7p58Huv7Y8o')" class="btn w-16 h-16 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold">Cuplikan Pertandingan Bola Voli</h3>
+            <p class="text-white/70 text-sm mt-1">Contoh penerapan teknik dalam permainan.</p>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=7p58Huv7Y8o" class="inline-block mt-3 px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-semibold">Tonton di YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Quiz Interaktif -->
+    <section id="quiz" class="section card rounded-2xl p-6 md:p-8 section-hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold">Quiz Interaktif</h2>
+        <div class="text-sm text-white/70">Skor total: <span id="quizScore" class="font-semibold text-sky-300">0</span>/11</div>
+      </div>
+
+      <!-- Pilihan Ganda -->
+      <div class="mt-6">
+        <h3 class="font-semibold">A. Pilihan Ganda (5 soal)</h3>
+        <form id="mcqForm" class="mt-3 space-y-4">
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">1) Maksimal berapa kali sentuhan sebelum bola dikembalikan ke area lawan?</p>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2"><input type="radio" name="q1" value="2"> <span>2 kali</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q1" value="3"> <span>3 kali</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q1" value="4"> <span>4 kali</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q1" value="bebas"> <span>Tidak dibatasi</span></label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">2) Bola yang menyentuh garis dianggap...</p>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2"><input type="radio" name="q2" value="masuk"> <span>Masuk</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q2" value="keluar"> <span>Keluar</span></label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">3) Sentuhan pertama ideal setelah menerima servis adalah...</p>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2"><input type="radio" name="q3" value="smash"> <span>Smash</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q3" value="passing"> <span>Passing</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q3" value="block"> <span>Block</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q3" value="servis"> <span>Servis</span></label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">4) Posisi pemain bertahan spesialis menerima serangan disebut...</p>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2"><input type="radio" name="q4" value="setter"> <span>Setter</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q4" value="libero"> <span>Libero</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q4" value="opposite"> <span>Opposite</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q4" value="middle"> <span>Middle Blocker</span></label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">5) Rotasi pemain dilakukan saat...</p>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2"><input type="radio" name="q5" value="mendapat-servis"> <span>Tim mendapat hak servis</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="q5" value="tiap-poin"> <span>Setiap mendapat poin</span></label>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 font-semibold" id="checkMcq">Cek Jawaban</button>
+            <button class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20" id="resetMcq" type="button">Reset</button>
+            <div id="mcqResult" class="text-sm text-white/80 ml-auto"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Drag and Drop -->
+      <div class="mt-8">
+        <h3 class="font-semibold">B. Drag & Drop (2 soal)</h3>
+
+        <!-- DnD 1: Urutkan langkah servis -->
+        <div class="mt-3 rounded-2xl border border-white/10 p-4">
+          <p class="font-medium">1) Urutkan langkah melakukan servis</p>
+          <div class="grid md:grid-cols-2 gap-4 mt-3">
+            <div>
+              <h4 class="text-sm text-white/70 mb-2">Bank langkah</h4>
+              <div id="bank1" class="flex flex-wrap gap-2">
+                <!-- draggable items -->
+              </div>
+            </div>
+            <div>
+              <h4 class="text-sm text-white/70 mb-2">Urutan kamu</h4>
+              <div id="order1" class="droppable rounded-xl border border-dashed border-white/20 p-3 min-h-[64px]"></div>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-3">
+            <button class="btn px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 font-semibold" id="checkDnD1">Periksa Urutan</button>
+            <button class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20" id="resetDnD1" type="button">Reset</button>
+            <div id="dnd1Result" class="text-sm text-white/80 ml-auto"></div>
+          </div>
+        </div>
+
+        <!-- DnD 2: Cocokkan teknik dengan gambar -->
+        <div class="mt-5 rounded-2xl border border-white/10 p-4">
+          <p class="font-medium">2) Cocokkan nama teknik dengan gambarnya</p>
+          <div class="grid md:grid-cols-2 gap-4 mt-3">
+            <div class="space-y-3" id="techTargets">
+              <!-- Targets with SVGs -->
+            </div>
+            <div>
+              <h4 class="text-sm text-white/70 mb-2">Nama teknik</h4>
+              <div id="bank2" class="flex flex-wrap gap-2">
+                <!-- draggable labels -->
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-3">
+            <button class="btn px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 font-semibold" id="checkDnD2">Periksa Kecocokan</button>
+            <button class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20" id="resetDnD2" type="button">Reset</button>
+            <div id="dnd2Result" class="text-sm text-white/80 ml-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- True/False -->
+      <div class="mt-8">
+        <h3 class="font-semibold">C. Benar / Salah (2 soal)</h3>
+        <form id="tfForm" class="mt-3 space-y-4">
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">1) Bola yang menyentuh garis dianggap masuk.</p>
+            <div class="mt-2 flex gap-4">
+              <label class="flex items-center gap-2"><input type="radio" name="t1" value="benar"> <span>Benar</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="t1" value="salah"> <span>Salah</span></label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">2) Pemain boleh menyentuh net saat melakukan block.</p>
+            <div class="mt-2 flex gap-4">
+              <label class="flex items-center gap-2"><input type="radio" name="t2" value="benar"> <span>Benar</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="t2" value="salah"> <span>Salah</span></label>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 font-semibold" id="checkTF">Cek</button>
+            <button class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20" id="resetTF" type="button">Reset</button>
+            <div id="tfResult" class="text-sm text-white/80 ml-auto"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Isian singkat -->
+      <div class="mt-8">
+        <h3 class="font-semibold">D. Isian Singkat (2 soal)</h3>
+        <form id="saForm" class="mt-3 space-y-4">
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">1) Sebutkan 2 jenis passing dalam bola voli!</p>
+            <input type="text" name="s1" placeholder="Contoh: passing bawah, passing atas" class="mt-2 w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-500"/>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4">
+            <p class="font-medium">2) Sebutkan satu pelanggaran yang umum terjadi di dekat net!</p>
+            <input type="text" name="s2" placeholder="Contoh: menyentuh net" class="mt-2 w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-500"/>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 font-semibold" id="checkSA">Cek</button>
+            <button class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20" id="resetSA" type="button">Reset</button>
+            <div id="saResult" class="text-sm text-white/80 ml-auto"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Section: Permainan Edukatif -->
+    <section id="permainan" class="section card rounded-2xl p-6 md:p-8 section-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
+        <h2 class="text-2xl font-bold">Permainan Edukatif</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-sm">
+            <input type="radio" name="mode" value="individu" checked> Individu
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input type="radio" name="mode" value="kelompok"> Kelompok
+          </label>
+          <div id="teamConfig" class="hidden items-center gap-2">
+            <input id="teamAName" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" value="Tim A">
+            <input id="teamBName" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" value="Tim B">
+            <button id="applyTeam" class="btn px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm">Terapkan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skorboard -->
+      <div class="mt-4 rounded-2xl border border-white/10 p-4 flex flex-wrap items-center gap-4">
+        <div id="scoreIndividu" class="flex items-center gap-3">
+          <span class="text-white/70 text-sm">Skor Kamu:</span>
+          <span id="personalScore" class="px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/30 font-semibold">0</span>
+        </div>
+        <div id="scoreKelompok" class="hidden w-full lg:w-auto lg:flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <span id="teamALabel" class="px-3 py-1 rounded-lg border border-white/15">Tim A</span>
+            <span id="teamAScore" class="px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/30 font-semibold">0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="teamBLabel" class="px-3 py-1 rounded-lg border border-white/15">Tim B</span>
+            <span id="teamBScore" class="px-3 py-1 rounded-lg bg-purple-600/20 border border-purple-400/30 font-semibold">0</span>
+          </div>
+          <div class="flex items-center gap-2 ml-auto">
+            <span class="text-white/70 text-sm">Giliran:</span>
+            <span id="turnLabel" class="px-3 py-1 rounded-lg bg-white/10 border border-white/20">Tim A</span>
+            <button id="switchTurn" class="btn px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-sm">Ganti</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid lg:grid-cols-3 gap-6">
+        <!-- Game 1: Matching Card -->
+        <div class="rounded-2xl border border-white/10 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">a) Matching Card</h3>
+            <button id="resetMemory" class="btn text-sm px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20">Ulangi</button>
+          </div>
+          <p class="text-white/70 text-sm mt-1">Cocokkan teknik dengan gambarnya.</p>
+          <div id="memoryGrid" class="mt-3 grid grid-cols-3 gap-3"></div>
+          <div class="mt-3 text-sm text-white/80">Pasangan ditemukan: <span id="memoryFound">0</span>/3 • Langkah: <span id="memoryMoves">0</span></div>
+        </div>
+
+        <!-- Game 2: Tebak Gerakan -->
+        <div class="rounded-2xl border border-white/10 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">b) Tebak Gerakan</h3>
+            <button id="nextGuess" class="btn text-sm px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20">Soal Berikutnya</button>
+          </div>
+          <p class="text-white/70 text-sm mt-1">Pilih nama teknik sesuai siluet.</p>
+          <div class="mt-3 rounded-xl bg-white/5 border border-white/10 p-4 flex items-center justify-center h-40" id="guessCanvas"></div>
+          <div id="guessOptions" class="mt-3 grid grid-cols-2 gap-2"></div>
+          <div id="guessResult" class="mt-2 text-sm text-white/80"></div>
+        </div>
+
+        <!-- Game 3: Quiz Cepat -->
+        <div class="rounded-2xl border border-white/10 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">c) Quiz Cepat</h3>
+            <button id="startQuick" class="btn text-sm px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 font-semibold">Mulai</button>
+          </div>
+          <p class="text-white/70 text-sm mt-1">Jawab cepat dengan batas waktu.</p>
+          <div class="mt-3 flex items-center gap-3">
+            <div class="text-sm">Waktu: <span id="quickTime" class="font-semibold">—</span></div>
+            <div class="text-sm">Skor: <span id="quickScore" class="font-semibold">0</span></div>
+          </div>
+          <div id="quickArea" class="mt-3 rounded-xl bg-white/5 border border-white/10 p-4 min-h-[120px]">
+            <div class="text-white/70 text-sm">Tekan “Mulai” untuk memulai.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Refleksi -->
+    <section id="refleksi" class="section card rounded-2xl p-6 md:p-8 section-hidden">
+      <h2 class="text-2xl font-bold">Refleksi & Penutup</h2>
+      <div class="mt-4">
+        <p class="font-medium">Pertanyaan Reflektif</p>
+        <p class="text-white/80 mt-2">Apa manfaat kerja sama tim dalam permainan bola voli bagi kehidupan sehari-hari?</p>
+        <textarea id="reflection" class="mt-3 w-full px-3 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-500" rows="4" placeholder="Tulis jawaban/refleksi singkatmu..."></textarea>
+        <div class="mt-3 flex gap-3">
+          <button id="saveReflection" class="btn px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 font-semibold">Simpan Refleksi</button>
+          <div id="reflectionSaved" class="text-sm text-emerald-300/90 hidden">Refleksi tersimpan di perangkat ini.</div>
+        </div>
+      </div>
+      <div class="mt-6 rounded-2xl border border-white/10 p-5">
+        <p class="text-lg">“Olahraga bukan hanya tentang kemenangan, tetapi tentang belajar menghargai proses, kerja keras, dan kebersamaan.”</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-6 pb-10">
+    <div class="rounded-2xl glass p-5 flex flex-wrap items-center gap-3 justify-between">
+      <div class="text-white/70 text-sm">MPI • Permainan Bola Voli • PJOK Kelas X</div>
+      <div class="flex gap-2">
+        <a href="#materi" class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm">Materi</a>
+        <a href="#quiz" class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm">Quiz</a>
+        <a href="#permainan" class="btn px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm">Permainan</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth open external links safely
+    function openExternal(url){ window.open(url, '_blank', 'noopener,noreferrer'); }
+
+    // Tabs behavior
+    const tabs = document.querySelectorAll('#tabs .tab');
+    const sections = document.querySelectorAll('main .section');
+    function showSection(id){
+      sections.forEach(s => s.classList.add('section-hidden'));
+      document.getElementById(id).classList.remove('section-hidden');
+      tabs.forEach(b=>b.classList.remove('tab-active'));
+      document.querySelector('#tabs .tab[data-target="'+id+'"]').classList.add('tab-active');
+    }
+    tabs.forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.preventDefault();
+        showSection(btn.dataset.target);
+        history.replaceState(null, '', '#'+btn.dataset.target);
+      });
+    });
+    // default section based on hash
+    const initialHash = location.hash.replace('#','') || 'pendahuluan';
+    if(document.getElementById(initialHash)){ showSection(initialHash); }
+
+    // Toggle material details
+    document.querySelectorAll('[data-toggle]').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const det = card.querySelector('.details');
+        if(det) det.classList.toggle('hidden');
+      });
+    });
+
+    // QUIZ INTERAKTIF ---------------------------------------------------------
+    let quizScore = 0;
+    const quizScoreEl = document.getElementById('quizScore');
+    function updateQuizScore(n){ quizScore = Math.max(0, n); quizScoreEl.textContent = quizScore; }
+
+    // MCQ keys
+    const mcqAnswers = { q1:'3', q2:'masuk', q3:'passing', q4:'libero', q5:'mendapat-servis' };
+    document.getElementById('checkMcq').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const form = document.getElementById('mcqForm');
+      let correct = 0, total = 5;
+      Object.keys(mcqAnswers).forEach(name=>{
+        const chosen = form.querySelector('input[name="'+name+'"]:checked');
+        if(chosen && chosen.value === mcqAnswers[name]) correct++;
+      });
+      document.getElementById('mcqResult').textContent = `Benar ${correct}/${total}`;
+      // Update quiz score portion (5)
+      const otherParts = quizScore - (parseInt(document.getElementById('mcqResult').dataset.prev||0) + (parseInt(document.getElementById('tfResult').dataset.prev||0)) + (parseInt(document.getElementById('saResult').dataset.prev||0)));
+      document.getElementById('mcqResult').dataset.prev = correct;
+      updateQuizScore(correct + (parseInt(document.getElementById('tfResult').dataset.prev||0)) + (parseInt(document.getElementById('saResult').dataset.prev||0)));
+    });
+    document.getElementById('resetMcq').addEventListener('click', ()=>{
+      document.querySelectorAll('#mcqForm input[type="radio"]').forEach(i=>i.checked=false);
+      document.getElementById('mcqResult').textContent='';
+      document.getElementById('mcqResult').dataset.prev=0;
+      updateQuizScore((parseInt(document.getElementById('tfResult').dataset.prev||0)) + (parseInt(document.getElementById('saResult').dataset.prev||0)));
+    });
+
+    // Drag & Drop helper
+    function makeDraggable(el){
+      el.setAttribute('draggable', 'true');
+      el.addEventListener('dragstart', (e)=>{ el.classList.add('dragging'); e.dataTransfer.setData('text/plain', el.dataset.value||el.textContent.trim()); e.dataTransfer.effectAllowed='move'; });
+      el.addEventListener('dragend', ()=> el.classList.remove('dragging'));
+    }
+    function makeDroppable(container){
+      container.addEventListener('dragover', (e)=>{ e.preventDefault(); });
+      container.addEventListener('drop', (e)=>{
+        e.preventDefault();
+        const dragging = document.querySelector('.dragging');
+        if(!dragging) return;
+        if(container.id==='bank1' || container.id==='bank2'){ container.appendChild(dragging); return; }
+        // Prevent duplicates in targets
+        if(container !== dragging.parentElement) container.appendChild(dragging);
+      });
+    }
+
+    // DnD 1: order steps
+    const steps = [
+      {id:'s1', text:'Sikap awal stabil'},
+      {id:'s2', text:'Toss/lempar bola terukur'},
+      {id:'s3', text:'Kontak bola tepat (telapak/lengan)'},
+      {id:'s4', text:'Follow through'}
+    ];
+    const bank1 = document.getElementById('bank1');
+    const order1 = document.getElementById('order1');
+    steps.forEach(s=>{
+      const tag = document.createElement('div');
+      tag.className='px-3 py-2 rounded-lg bg-white/10 border border-white/20 cursor-move text-sm';
+      tag.textContent=s.text; tag.dataset.value=s.id; makeDraggable(tag); bank1.appendChild(tag);
+    });
+    makeDroppable(bank1); makeDroppable(order1);
+
+    document.getElementById('checkDnD1').addEventListener('click', ()=>{
+      const arr = Array.from(order1.children).map(ch=>ch.dataset.value);
+      const correctOrder = ['s1','s2','s3','s4'];
+      let ok = arr.length===4 && arr.every((v,i)=>v===correctOrder[i]);
+      document.getElementById('dnd1Result').textContent = ok ? 'Urutan benar!' : 'Belum tepat. Coba lagi.';
+    });
+    document.getElementById('resetDnD1').addEventListener('click', ()=>{
+      Array.from(order1.children).forEach(ch=>bank1.appendChild(ch));
+      document.getElementById('dnd1Result').textContent='';
+    });
+
+    // DnD 2: match technique names to SVG targets
+    const techniqueList = [
+      {key:'servis', label:'Servis'},
+      {key:'passing-bawah', label:'Passing Bawah'},
+      {key:'smash', label:'Smash'}
+    ];
+    // render targets
+    const techTargets = document.getElementById('techTargets');
+    function targetRow(key, title, svg){
+      const wrap = document.createElement('div');
+      wrap.className='flex items-center gap-3';
+      const box = document.createElement('div');
+      box.className='rounded-xl bg-white/5 border border-white/10 p-3 w-28 h-20 flex items-center justify-center';
+      box.innerHTML = svg;
+      const drop = document.createElement('div');
+      drop.className='flex-1 droppable rounded-xl border border-dashed border-white/20 p-3 min-h-[48px]';
+      drop.dataset.target=key;
+      makeDroppable(drop);
+      wrap.appendChild(box); wrap.appendChild(drop);
+      const cap = document.createElement('div'); cap.className='text-xs text-white/60 ml-1'; cap.textContent=title;
+      const out = document.createElement('div'); out.appendChild(wrap); out.appendChild(cap);
+      return out;
+    }
+    const svgServis = `<svg viewBox="0 0 64 64" class="w-12 h-12">
+      <circle cx="50" cy="12" r="6" fill="#17b9ff"/><rect x="22" y="24" width="8" height="24" rx="4" fill="#9ca3af"/>
+      <rect x="30" y="24" width="8" height="8" rx="3" fill="#7c3aed"/><rect x="12" y="44" width="30" height="5" rx="3" fill="#22d3ee"/>
+    </svg>`;
+    const svgPassing = `<svg viewBox="0 0 64 64" class="w-12 h-12">
+      <circle cx="20" cy="10" r="6" fill="#17b9ff"/><rect x="14" y="24" width="12" height="8" rx="3" fill="#7c3aed"/>
+      <rect x="10" y="34" width="32" height="6" rx="3" fill="#22d3ee"/>
+    </svg>`;
+    const svgSmash = `<svg viewBox="0 0 64 64" class="w-12 h-12">
+      <circle cx="48" cy="12" r="6" fill="#17b9ff"/><rect x="30" y="22" width="8" height="20" rx="4" fill="#9ca3af"/>
+      <rect x="40" y="18" width="6" height="18" rx="3" fill="#7c3aed"/><rect x="6" y="40" width="52" height="4" rx="2" fill="#22d3ee"/>
+    </svg>`;
+    techTargets.appendChild(targetRow('servis','Gambar: Servis', svgServis));
+    techTargets.appendChild(targetRow('passing-bawah','Gambar: Passing Bawah', svgPassing));
+    techTargets.appendChild(targetRow('smash','Gambar: Smash', svgSmash));
+    // bank labels
+    const bank2 = document.getElementById('bank2');
+    techniqueList.forEach(t=>{
+      const chip = document.createElement('div');
+      chip.className='px-3 py-2 rounded-lg bg-white/10 border border-white/20 cursor-move text-sm';
+      chip.textContent=t.label; chip.dataset.value=t.key; makeDraggable(chip); bank2.appendChild(chip);
+    });
+    makeDroppable(bank2);
+
+    document.getElementById('checkDnD2').addEventListener('click', ()=>{
+      const targets = document.querySelectorAll('#techTargets .droppable');
+      let correct = 0;
+      targets.forEach(t=>{
+        const ch = t.firstElementChild;
+        if(ch && ch.dataset.value === t.dataset.target) correct++;
+      });
+      document.getElementById('dnd2Result').textContent = `Benar ${correct}/3`;
+    });
+    document.getElementById('resetDnD2').addEventListener('click', ()=>{
+      document.querySelectorAll('#techTargets .droppable').forEach(t=>{
+        Array.from(t.children).forEach(ch=> bank2.appendChild(ch));
+      });
+      document.getElementById('dnd2Result').textContent='';
+    });
+
+    // True/False keys
+    const tfKey = { t1:'benar', t2:'salah' };
+    document.getElementById('checkTF').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const form = document.getElementById('tfForm');
+      let correct=0;
+      Object.keys(tfKey).forEach(k=>{
+        const c=form.querySelector('input[name="'+k+'"]:checked');
+        if(c && c.value===tfKey[k]) correct++;
+      });
+      const el = document.getElementById('tfResult');
+      el.textContent = `Benar ${correct}/2`;
+      el.dataset.prev = correct;
+      updateQuizScore((parseInt(document.getElementById('mcqResult').dataset.prev||0)) + correct + (parseInt(document.getElementById('saResult').dataset.prev||0)));
+    });
+    document.getElementById('resetTF').addEventListener('click', ()=>{
+      document.querySelectorAll('#tfForm input[type="radio"]').forEach(i=>i.checked=false);
+      const el = document.getElementById('tfResult'); el.textContent=''; el.dataset.prev=0;
+      updateQuizScore((parseInt(document.getElementById('mcqResult').dataset.prev||0)) + (parseInt(document.getElementById('saResult').dataset.prev||0)));
+    });
+
+    // Short Answer check
+    function normalize(s){ return s.toLowerCase().trim(); }
+    document.getElementById('checkSA').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const form = document.getElementById('saForm');
+      const a1 = normalize(form.s1.value||'');
+      const a2 = normalize(form.s2.value||'');
+      let c=0;
+      // Accept both passing bawah/atas or synonyms
+      const hasPassingBawah = /(passing\s*bawah|bump)/.test(a1) || /(passing\s*bawah|bump)/.test(a2);
+      const hasPassingAtas = /(passing\s*atas|set|overhead)/.test(a1) || /(passing\s*atas|set|overhead)/.test(a2);
+      if(hasPassingBawah && hasPassingAtas) c++;
+      // Common net foul
+      if(/(menyentuh\s*net|net\s*touch|menyentuh\s*jaring)/.test(a2) || /(menyentuh\s*net|net\s*touch|menyentuh\s*jaring)/.test(a1)) c++;
+      const el = document.getElementById('saResult');
+      el.textContent = `Benar ${c}/2`; el.dataset.prev=c;
+      updateQuizScore((parseInt(document.getElementById('mcqResult').dataset.prev||0)) + (parseInt(document.getElementById('tfResult').dataset.prev||0)) + c);
+    });
+    document.getElementById('resetSA').addEventListener('click', ()=>{
+      document.querySelectorAll('#saForm input').forEach(i=>i.value='');
+      const el = document.getElementById('saResult'); el.textContent=''; el.dataset.prev=0;
+      updateQuizScore((parseInt(document.getElementById('mcqResult').dataset.prev||0)) + (parseInt(document.getElementById('tfResult').dataset.prev||0)));
+    });
+
+    // PERMAINAN EDUKATIF ------------------------------------------------------
+    const state = {
+      mode:'individu',
+      teamNames:['Tim A','Tim B'],
+      scores:[0,0],
+      currentTeam:0,
+      personal:0
+    };
+    const scoreIndividu = document.getElementById('scoreIndividu');
+    const scoreKelompok = document.getElementById('scoreKelompok');
+    const teamConfig = document.getElementById('teamConfig');
+    const personalScoreEl = document.getElementById('personalScore');
+    const teamANameEl = document.getElementById('teamAName');
+    const teamBNameEl = document.getElementById('teamBName');
+    const teamALabel = document.getElementById('teamALabel');
+    const teamBLabel = document.getElementById('teamBLabel');
+    const teamAScore = document.getElementById('teamAScore');
+    const teamBScore = document.getElementById('teamBScore');
+    const turnLabel = document.getElementById('turnLabel');
+
+    function renderScores(){
+      personalScoreEl.textContent = state.personal;
+      teamALabel.textContent = state.teamNames[0];
+      teamBLabel.textContent = state.teamNames[1];
+      teamAScore.textContent = state.scores[0];
+      teamBScore.textContent = state.scores[1];
+      turnLabel.textContent = state.teamNames[state.currentTeam];
+    }
+    function addPoint(){
+      if(state.mode==='individu'){ state.personal++; }
+      else { state.scores[state.currentTeam]++; }
+      renderScores();
+    }
+    function switchTurn(){ state.currentTeam = state.currentTeam===0?1:0; renderScores(); }
+    document.getElementById('switchTurn').addEventListener('click', switchTurn);
+
+    document.querySelectorAll('input[name="mode"]').forEach(r=>{
+      r.addEventListener('change', ()=>{
+        state.mode = document.querySelector('input[name="mode"]:checked').value;
+        if(state.mode==='kelompok'){
+          scoreIndividu.classList.add('hidden');
+          scoreKelompok.classList.remove('hidden');
+          teamConfig.classList.remove('hidden');
+        } else {
+          scoreIndividu.classList.remove('hidden');
+          scoreKelompok.classList.add('hidden');
+          teamConfig.classList.add('hidden');
+        }
+      });
+    });
+    document.getElementById('applyTeam').addEventListener('click', (e)=>{
+      e.preventDefault();
+      state.teamNames = [teamANameEl.value||'Tim A', teamBNameEl.value||'Tim B'];
+      renderScores();
+    });
+    renderScores();
+
+    // Game 1: Memory Matching
+    const memoryData = [
+      {id:'servis-t', type:'text', label:'Servis'},
+      {id:'servis-i', type:'icon', label:'Servis'},
+      {id:'passing-t', type:'text', label:'Passing'},
+      {id:'passing-i', type:'icon', label:'Passing'},
+      {id:'smash-t', type:'text', label:'Smash'},
+      {id:'smash-i', type:'icon', label:'Smash'}
+    ];
+    let memoryFirst=null, memoryLock=false, memoryPairs=0, memoryMoves=0;
+    const memoryGrid = document.getElementById('memoryGrid');
+    function iconFor(label){
+      if(label==='Servis') return svgServis;
+      if(label==='Passing') return svgPassing;
+      return svgSmash;
+    }
+    function buildMemory(){
+      memoryGrid.innerHTML='';
+      memoryFirst=null; memoryLock=false; memoryPairs=0; memoryMoves=0;
+      document.getElementById('memoryFound').textContent=memoryPairs;
+      document.getElementById('memoryMoves').textContent=memoryMoves;
+      const shuffled = [...memoryData].sort(()=>Math.random()-0.5);
+      shuffled.forEach(card=>{
+        const cell = document.createElement('button');
+        cell.className='flip-card w-full rounded-xl bg-white/5 border border-white/10 overflow-hidden';
+        cell.innerHTML = `
+          <div class="inner relative">
+            <div class="front p-3 h-20 flex items-center justify-center">
+              <span class="text-white/60">?</span>
+            </div>
+            <div class="back absolute inset-0 p-3 h-20 flex items-center justify-center">
+              ${card.type==='text' ? `<span class="font-semibold">${card.label}</span>` : iconFor(card.label)}
+            </div>
+          </div>`;
+        cell.dataset.label = card.label;
+        cell.addEventListener('click', ()=>{
+          if(memoryLock || cell.classList.contains('matched') || cell.classList.contains('flipped')) return;
+          cell.classList.add('flipped');
+          if(!memoryFirst){ memoryFirst = cell; return; }
+          // second pick
+          memoryMoves++; document.getElementById('memoryMoves').textContent=memoryMoves;
+          if(memoryFirst.dataset.label === cell.dataset.label){
+            // match
+            setTimeout(()=>{
+              cell.classList.add('matched'); memoryFirst.classList.add('matched');
+              memoryPairs++; document.getElementById('memoryFound').textContent=memoryPairs;
+              if(state.mode==='kelompok'){ addPoint(); switchTurn(); } else { addPoint(); }
+              memoryFirst=null;
+              if(memoryPairs===3){ /* completed */ }
+            }, 250);
+          } else {
+            memoryLock=true;
+            setTimeout(()=>{
+              memoryFirst.classList.remove('flipped');
+              cell.classList.remove('flipped');
+              memoryFirst=null; memoryLock=false;
+              if(state.mode==='kelompok') switchTurn();
+            }, 700);
+          }
+        });
+        memoryGrid.appendChild(cell);
+      });
+    }
+    buildMemory();
+    document.getElementById('resetMemory').addEventListener('click', buildMemory);
+
+    // Game 2: Tebak Gerakan
+    const guessPool = [
+      {key:'servis', label:'Servis', svg:svgServis},
+      {key:'passing', label:'Passing', svg:svgPassing},
+      {key:'smash', label:'Smash', svg:svgSmash}
+    ];
+    const guessCanvas = document.getElementById('guessCanvas');
+    const guessOptions = document.getElementById('guessOptions');
+    const guessResult = document.getElementById('guessResult');
+    let currentGuess=null;
+    function renderGuess(){
+      guessOptions.innerHTML=''; guessResult.textContent='';
+      currentGuess = guessPool[Math.floor(Math.random()*guessPool.length)];
+      // Siluet style
+      guessCanvas.innerHTML = `<div class="opacity-80">${currentGuess.svg.replace(/fill="[^"]*"/g,'fill="#94a3b8"')}</div>`;
+      // options
+      const opts = [...guessPool].sort(()=>Math.random()-0.5);
+      opts.forEach(o=>{
+        const b = document.createElement('button');
+        b.className = 'btn px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm';
+        b.textContent = o.label;
+        b.addEventListener('click', (e)=>{
+          e.preventDefault();
+          if(o.key===currentGuess.key){
+            guessResult.textContent='Benar! +1 poin';
+            addPoint();
+            if(state.mode==='kelompok') switchTurn();
+          } else {
+            guessResult.textContent='Belum tepat. Coba lagi.';
+            if(state.mode==='kelompok') switchTurn();
+          }
+        });
+        guessOptions.appendChild(b);
+      });
+    }
+    renderGuess();
+    document.getElementById('nextGuess').addEventListener('click', (e)=>{ e.preventDefault(); renderGuess(); });
+
+    // Game 3: Quiz Cepat (timer)
+    const quickQ = [
+      {q:'Berapa pemain inti tiap tim?', a:['4','5','6','7'], c:2},
+      {q:'Teknik pertama saat menerima servis?', a:['Smash','Passing','Block','Servis'], c:1},
+      {q:'Menyentuh net adalah...', a:['Diperbolehkan','Pelanggaran'], c:1},
+      {q:'Urutan ideal serangan?', a:['Set-Receive-Attack','Receive-Set-Attack','Attack-Receive-Set'], c:1},
+      {q:'Posisi spesialis bertahan?', a:['Libero','Setter','Spiker','Blocker'], c:0}
+    ];
+    let quickIdx=-1, quickRemain=0, quickTimer=null, quickScore=0;
+    const quickArea = document.getElementById('quickArea');
+    const quickTime = document.getElementById('quickTime');
+    const quickScoreEl = document.getElementById('quickScore');
+
+    function renderQuick(){
+      quickArea.innerHTML='';
+      if(quickIdx>=quickQ.length){ quickEnd(); return; }
+      const item = quickQ[quickIdx];
+      const q = document.createElement('div');
+      q.className='font-medium'; q.textContent = item.q;
+      quickArea.appendChild(q);
+      const grid = document.createElement('div');
+      grid.className='mt-3 grid grid-cols-2 gap-2';
+      item.a.forEach((t,i)=>{
+        const b = document.createElement('button');
+        b.className='btn px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm text-left';
+        b.textContent = t;
+        b.addEventListener('click', (e)=>{
+          e.preventDefault();
+          if(i===item.c){
+            quickScore++; quickScoreEl.textContent=quickScore;
+            addPoint();
+          }
+          quickNext();
+        });
+        grid.appendChild(b);
+      });
+      quickArea.appendChild(grid);
+    }
+    function quickStart(){
+      quickIdx=0; quickScore=0; quickScoreEl.textContent=0;
+      quickRemain=45; quickTime.textContent=quickRemain+'s';
+      renderQuick();
+      if(quickTimer) clearInterval(quickTimer);
+      quickTimer = setInterval(()=>{
+        quickRemain--; quickTime.textContent=quickRemain+'s';
+        if(quickRemain<=0) quickEnd();
+      },1000);
+    }
+    function quickNext(){
+      quickIdx++;
+      if(quickIdx>=quickQ.length){ quickEnd(); return; }
+      renderQuick();
+      if(state.mode==='kelompok') switchTurn();
+    }
+    function quickEnd(){
+      clearInterval(quickTimer); quickTimer=null;
+      quickTime.textContent='Selesai';
+      quickArea.innerHTML = `<div class="text-white/80">Selesai! Kamu menjawab benar ${quickScore}/${quickQ.length}.</div>`;
+    }
+    document.getElementById('startQuick').addEventListener('click', (e)=>{ e.preventDefault(); quickStart(); });
+
+    // Refleksi save (localStorage)
+    const reflection = document.getElementById('reflection');
+    const reflectionSaved = document.getElementById('reflectionSaved');
+    document.getElementById('saveReflection').addEventListener('click', (e)=>{
+      e.preventDefault();
+      try {
+        localStorage.setItem('voli_reflection', reflection.value||'');
+        reflectionSaved.classList.remove('hidden');
+        setTimeout(()=>reflectionSaved.classList.add('hidden'), 2000);
+      } catch (err) {}
+    });
+    // load existing
+    try {
+      const saved = localStorage.getItem('voli_reflection');
+      if(saved) reflection.value = saved;
+    } catch (err) {}
+
+    // Accessibility: keyboard DnD fallback (click to move between bank and target)
+    function enableClickMove(containerSelector){
+      document.querySelectorAll(containerSelector + ' [draggable="true"]').forEach(el=>{
+        el.addEventListener('keydown', (e)=>{
+          if(e.key==='Enter' || e.key===' '){
+            e.preventDefault();
+            const parent = el.parentElement;
+            const other = parent.id.includes('bank') ? parent.nextElementSibling || parent : parent.previousElementSibling || parent;
+            if(other && other.classList.contains('droppable')) other.appendChild(el);
+          }
+        });
+        el.tabIndex = 0;
+      });
+    }
+    enableClickMove('#bank1'); enableClickMove('#bank2');
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98418158234a6bfd',t:'MTc1ODcwODc2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
